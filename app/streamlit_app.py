@@ -99,12 +99,12 @@ def trajectory_chart(trajectory: list[dict]) -> go.Figure:
     fig.add_trace(go.Scatter(x=passes, y=[t["top_prob"] for t in trajectory], name="top-class probability",
                              mode="lines+markers", line_color="#2a78d6",
                              hovertext=[f"{t['pred_class']} · {t['tier']}" for t in trajectory]))
-    fig.add_trace(go.Scatter(x=passes, y=[t["entropy"] for t in trajectory], name="entropy (nats)",
+    fig.add_trace(go.Scatter(x=passes, y=[t["entropy"] for t in trajectory], name="entropy (normalised by ln 7, 0–1)",
                              mode="lines+markers", line_color="#eb6834", yaxis="y2"))
     fig.update_layout(height=280, margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-0.3),
                       xaxis=dict(title="MC head passes", range=[0, 52], dtick=5),
                       yaxis=dict(title="top prob", range=[0, 1]),
-                      yaxis2=dict(title="entropy", overlaying="y", side="right", rangemode="tozero"))
+                      yaxis2=dict(title="entropy (0–1)", overlaying="y", side="right", range=[0, 1]))
     return fig
 
 
@@ -230,7 +230,14 @@ def main() -> None:
         st.info("Upload an image or pick an example to run the SafeDerm decision.")
         return
     with st.spinner("Running adaptive MC-Dropout controller…"):
-        res = analyze(image)
+        try:
+            res = analyze(image)
+        except Exception as exc:
+            if type(exc).__name__ != "ReplayUnavailable":  # app.pipeline: no checkpoint, unknown image
+                raise
+            st.warning(f"**No result for this image.** {exc} Pick one of the examples above, or set the "
+                       "checkpoint path in the sidebar to analyze your own image.", icon="⚠️")
+            return
     show_result(image, name, res, D.tau_s())
 
 

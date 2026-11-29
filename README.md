@@ -26,6 +26,8 @@ The app has three pages:
 export SAFEDERM_CKPT=/path/to/best.pt        # Windows PowerShell: $env:SAFEDERM_CKPT="C:\path\best.pt"
 ```
 
-or paste the path into the sidebar field. Without a checkpoint, page 1 shows a clearly labelled **STUB** result and pages 2–3 work normally.
+or paste the path into the sidebar field. Without a checkpoint, page 1 can still run the six bundled examples in **REPLAY** mode: their saved 50 MC logits go through the same controller, with no heatmap. Other uploads are refused with a message rather than shown with someone else's result. Pages 2–3 work normally.
+
+`pytest tests/app` checks the pipeline. Live tests run when `SAFEDERM_CKPT` is set; image tests need the test images (`python -m src.wb2.sampling.fetch_images --splits test`). Parity and latency results are in the note at the top of `tests/app/test_pipeline.py`.
 
 Every number on pages 2–3 is read from files in `results/wb2/`, `configs/wb2_controller.yaml` and `app/data/` (provenance in `app/data/SOURCES.md`); each chart names its source file.
