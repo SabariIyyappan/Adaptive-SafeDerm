@@ -1,0 +1,7 @@
+image_id,true_class,why_chosen
+ISIC_0024309,nv,"nv, TRUSTED RESULT at 10 passes (earliest possible stop); saved WB2: TRUSTED RESULT, pred nv, 10 passes, tier medium"
+ISIC_0024588,nv,"nv, NEEDS REVIEW: benign answer with suspicious mass >= tau_s (critical tier); saved WB2: NEEDS REVIEW, pred nv, 50 passes, tier critical"
+ISIC_0024323,mel,"mel correctly flagged: predicted mel, NEEDS REVIEW; saved WB2: NEEDS REVIEW, pred mel, 50 passes, tier high"
+ISIC_0024554,mel,"mel MISSED (honest failure): predicted benign group and TRUSTED; saved WB2: TRUSTED RESULT, pred akiec, 10 passes, tier medium"
+ISIC_0024432,bcc,"bcc predicted bcc, TRUSTED with clinical attention; saved WB2: TRUSTED RESULT, pred bcc, 20 passes, tier high"
+ISIC_0024511,akiec,"akiec predicted akiec, TRUSTED; saved WB2: TRUSTED RESULT, pred akiec, 10 passes, tier medium"
